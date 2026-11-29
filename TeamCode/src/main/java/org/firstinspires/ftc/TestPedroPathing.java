@@ -26,7 +26,7 @@
 //    public void buildPaths(){
 //        driveStartPosShootPos = follower.pathBuilder()
 //                .addPath(new BezierLine (startPose, shootPose))
-//                .setLinearHeadingInterpolation(startPose.getHeading(), shootPose.getHeading())
+//                .setLinearHeadingInterpolation(startPose.getYaw(), shootPose.getYaw())
 //                .build();
 //    }
 //
