@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.limelight;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
@@ -45,6 +46,10 @@ public class AprilTagLimelight extends OpMode {
         LLResult llResult = limelight.getLatestResult();
         if (llResult != null && llResult.isValid()){
             Pose3D botpose = llResult.getBotpose_MT2();
+            for(LLResultTypes.FiducialResult tag: llResult.getFiducialResults()){
+                int tagID = tag.getFiducialId();
+                telemetry.addData("TagID", tagID);
+            }
             telemetry.addData("Tx", llResult.getTx());
             telemetry.addData("Ty", llResult.getTy());
             telemetry.addData("Ta", llResult.getTa());

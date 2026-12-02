@@ -1,18 +1,13 @@
 package org.firstinspires.ftc.teamcode;
 
-import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
-
 import static java.lang.Thread.sleep;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 @TeleOp(name = "TeleOpNew", group = "StarterBot")
 public class TeleOpNew extends OpMode {
-    Test_IMU bench = new Test_IMU();
+    IMU bench = new IMU();
 //    private DcMotorEx leftFrontDrive = null;
 //    private DcMotorEx rightFrontDrive = null;
 //    private DcMotorEx leftBackDrive = null;

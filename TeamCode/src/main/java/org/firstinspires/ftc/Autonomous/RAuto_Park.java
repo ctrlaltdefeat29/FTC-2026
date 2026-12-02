@@ -37,7 +37,7 @@ public class RAuto_Park extends LinearOpMode {
     final double CLOSED_POSITION = 0.01;
     final double OPENED_POSITION = 0.28;
     final double ticksPerInch = 41.8014;
-    final int TRACK_WIDTH = 23;
+    final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
 
         public void runOpMode() throws InterruptedException {
             leftFrontDrive = hardwareMap.get(DcMotorEx.class, "FrontLeft");
@@ -116,7 +116,7 @@ public class RAuto_Park extends LinearOpMode {
         rightBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
     public void rotateRight(int moveDegrees) {
-        double turningDistance = Math.PI * TRACK_WIDTH * moveDegrees / 360.0;
+        double turningDistance = (TRACK_WIDTH * moveDegrees) / 360.0;
         int degreesTurned = (int) Math.round(ticksPerInch * turningDistance);
 
         leftFrontDrive.setTargetPosition(leftFrontDrive.getCurrentPosition() + degreesTurned);

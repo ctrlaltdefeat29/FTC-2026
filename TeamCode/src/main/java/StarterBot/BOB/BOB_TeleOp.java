@@ -3,10 +3,11 @@ package StarterBot.BOB;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-
+@TeleOp(name = "BOB_TeleOP", group = "StarterBot")
 public class BOB_TeleOp extends OpMode {
     private DcMotor leftDrive = null;
     private DcMotor rightDrive = null;
