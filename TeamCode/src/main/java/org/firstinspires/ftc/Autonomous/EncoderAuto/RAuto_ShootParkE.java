@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.Autonomous;
+package org.firstinspires.ftc.Autonomous.EncoderAuto;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
@@ -8,8 +8,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous(name = "RAuto ShootFar", group = "StarterBot")
-public class RAuto_ShootFar extends LinearOpMode {
+@Autonomous
+public class RAuto_ShootParkE extends LinearOpMode {
     private DcMotorEx leftFrontDrive = null;
     private DcMotorEx rightFrontDrive = null;
     private DcMotorEx leftBackDrive = null;
@@ -37,7 +37,9 @@ public class RAuto_ShootFar extends LinearOpMode {
     final double OPENED_POSITION = 0.28;
     final double ticksPerInch = 41.8014;
     final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
-    public void runOpMode() throws InterruptedException{
+
+
+    public void runOpMode() throws InterruptedException {
         leftFrontDrive = hardwareMap.get(DcMotorEx.class, "FrontLeft");
         rightFrontDrive = hardwareMap.get(DcMotorEx.class, "RightFront");
         leftBackDrive = hardwareMap.get(DcMotorEx.class, "LeftBack");
@@ -72,14 +74,13 @@ public class RAuto_ShootFar extends LinearOpMode {
         telemetry.addLine("F### it, we ball");
         waitForStart();
 
-        sleep(12000);
         shootAll();
         sleep(250);
-        moveForward(20);
+        moveForward(96);
         sleep(250);
-        rotateRight(90);
+        rotateRight(-90);
         sleep(250);
-        moveForward(48);
+        moveForward(72);
     }
     public void moveForward(double inches) {
 
@@ -154,10 +155,9 @@ public class RAuto_ShootFar extends LinearOpMode {
             telemetry.addData("Launcher Velocity:", launchMotor.getVelocity());
         }
         gateServo.setPosition(OPENED_POSITION);
-        transferMotor.setPower(.9);
+        transferMotor.setPower(0.9);
         sleep(2000);
         gateServo.setPosition(CLOSED_POSITION);
         transferMotor.setPower(STOP_SPEED);
     }
-
 }

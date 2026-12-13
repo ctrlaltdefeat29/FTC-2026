@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.Autonomous;
+package org.firstinspires.ftc.Autonomous.EncoderAuto;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
@@ -6,11 +6,10 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous
-public class BAuto_Park extends LinearOpMode {
+@Autonomous(name = "BAuto ShootFar", group = "StarterBot")
+public class BAuto_ShootFarE extends LinearOpMode {
     private DcMotorEx leftFrontDrive = null;
     private DcMotorEx rightFrontDrive = null;
     private DcMotorEx leftBackDrive = null;
@@ -38,9 +37,7 @@ public class BAuto_Park extends LinearOpMode {
     final double OPENED_POSITION = 0.28;
     final double ticksPerInch = 41.8014;
     final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
-
-
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() throws InterruptedException{
         leftFrontDrive = hardwareMap.get(DcMotorEx.class, "FrontLeft");
         rightFrontDrive = hardwareMap.get(DcMotorEx.class, "RightFront");
         leftBackDrive = hardwareMap.get(DcMotorEx.class, "LeftBack");
@@ -74,12 +71,15 @@ public class BAuto_Park extends LinearOpMode {
         gateServo.setPosition(CLOSED_POSITION);
         telemetry.addLine("F### it, we ball");
         waitForStart();
-        moveForward(24);
+
+        sleep(12000);
+        shootAll();
+        sleep(250);
+        moveForward(20);
         sleep(250);
         rotateRight(90);
         sleep(250);
-        moveForward(24);
-
+        moveForward(48);
     }
     public void moveForward(double inches) {
 
@@ -116,7 +116,6 @@ public class BAuto_Park extends LinearOpMode {
         rightBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
     public void rotateRight(int moveDegrees) {
-        //PI * distance between frontLeft and backRight OR frontL to frontR - frontL to backL
         double turningDistance = (TRACK_WIDTH * moveDegrees) / 360.0;
         int degreesTurned = (int) Math.round(ticksPerInch * turningDistance);
 
@@ -155,9 +154,10 @@ public class BAuto_Park extends LinearOpMode {
             telemetry.addData("Launcher Velocity:", launchMotor.getVelocity());
         }
         gateServo.setPosition(OPENED_POSITION);
-        transferMotor.setVelocity(TRANSFER_FINAl_VELOCITY);
+        transferMotor.setPower(.9);
         sleep(2000);
         gateServo.setPosition(CLOSED_POSITION);
-        transferMotor.setVelocity(STOP_SPEED);
+        transferMotor.setPower(STOP_SPEED);
     }
+
 }

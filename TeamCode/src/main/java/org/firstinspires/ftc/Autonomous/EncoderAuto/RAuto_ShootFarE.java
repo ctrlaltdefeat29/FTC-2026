@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.Autonomous;
+package org.firstinspires.ftc.Autonomous.EncoderAuto;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
@@ -8,8 +8,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Autonomous(name = "BAuto ShootFar", group = "StarterBot")
-public class BAuto_ShootFar extends LinearOpMode {
+@Autonomous(name = "RAuto ShootFar", group = "StarterBot")
+public class RAuto_ShootFarE extends LinearOpMode {
     private DcMotorEx leftFrontDrive = null;
     private DcMotorEx rightFrontDrive = null;
     private DcMotorEx leftBackDrive = null;

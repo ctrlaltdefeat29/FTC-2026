@@ -15,10 +15,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class BioBuzzTeleop extends OpMode {
     private DcMotorEx intakeMotor = null;
     private DcMotorEx transferMotor = null;
-    private DcMotorEx leftFrontDrive = null;
-    private DcMotorEx rightFrontDrive = null;
-    private DcMotorEx leftBackDrive = null;
-    private DcMotorEx rightBackDrive = null;
+    private DcMotor leftFrontDrive = null;
+    private DcMotor rightFrontDrive = null;
+    private DcMotor leftBackDrive = null;
+    private DcMotor rightBackDrive = null;
     //    private boolean intake = false;
     public final int INTAKE_VELOCITY = 2000;
     public final int BACKOUT_VELOCITY = -800;
@@ -44,10 +44,10 @@ public class BioBuzzTeleop extends OpMode {
         launchMotor = hardwareMap.get(DcMotorEx.class, "Launcher");
         gateServo = hardwareMap.get(Servo.class,"Gate");
 
-        leftFrontDrive = hardwareMap.get(DcMotorEx.class, "FrontLeft");
-        rightFrontDrive = hardwareMap.get(DcMotorEx.class, "RightFront");
-        leftBackDrive = hardwareMap.get(DcMotorEx.class, "LeftBack");
-        rightBackDrive = hardwareMap.get(DcMotorEx.class, "RightBack");
+        leftFrontDrive = hardwareMap.get(DcMotor.class, "FrontLeft");
+        rightFrontDrive = hardwareMap.get(DcMotor.class, "RightFront");
+        leftBackDrive = hardwareMap.get(DcMotor.class, "LeftBack");
+        rightBackDrive = hardwareMap.get(DcMotor.class, "RightBack");
 
         leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightFrontDrive.setDirection(DcMotor.Direction.REVERSE);
@@ -132,9 +132,9 @@ public class BioBuzzTeleop extends OpMode {
         telemetry.addData("Forward", forward);
         telemetry.addData("Strafe", strafe);
         telemetry.addData("Rotate", rotate);
-        telemetry.addData("LF velocity", leftFrontDrive.getVelocity());
-        telemetry.addData("RF velocity", rightFrontDrive.getVelocity());
-        telemetry.addData("LB velocity", leftBackDrive.getVelocity());
-        telemetry.addData("RB velocity", rightBackDrive.getVelocity());
+//        telemetry.addData("LF velocity", leftFrontDrive.getVelocity());
+//        telemetry.addData("RF velocity", rightFrontDrive.getVelocity());
+//        telemetry.addData("LB velocity", leftBackDrive.getVelocity());
+//        telemetry.addData("RB velocity", rightBackDrive.getVelocity());
     }
 }

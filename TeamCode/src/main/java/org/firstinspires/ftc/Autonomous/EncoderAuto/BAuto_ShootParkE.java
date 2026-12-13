@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.Autonomous;
+package org.firstinspires.ftc.Autonomous.EncoderAuto;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
@@ -6,11 +6,10 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Autonomous
-public class RAuto_Park extends LinearOpMode {
+public class BAuto_ShootParkE extends LinearOpMode {
     private DcMotorEx leftFrontDrive = null;
     private DcMotorEx rightFrontDrive = null;
     private DcMotorEx leftBackDrive = null;
@@ -39,46 +38,48 @@ public class RAuto_Park extends LinearOpMode {
     final double ticksPerInch = 41.8014;
     final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
 
-        public void runOpMode() throws InterruptedException {
-            leftFrontDrive = hardwareMap.get(DcMotorEx.class, "FrontLeft");
-            rightFrontDrive = hardwareMap.get(DcMotorEx.class, "RightFront");
-            leftBackDrive = hardwareMap.get(DcMotorEx.class, "LeftBack");
-            rightBackDrive = hardwareMap.get(DcMotorEx.class, "RightBack");
+    public void runOpMode() throws InterruptedException {
+        leftFrontDrive = hardwareMap.get(DcMotorEx.class, "FrontLeft");
+        rightFrontDrive = hardwareMap.get(DcMotorEx.class, "RightFront");
+        leftBackDrive = hardwareMap.get(DcMotorEx.class, "LeftBack");
+        rightBackDrive = hardwareMap.get(DcMotorEx.class, "RightBack");
 
-            leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
-            rightFrontDrive.setDirection(DcMotor.Direction.REVERSE);
-            leftBackDrive.setDirection(DcMotor.Direction.FORWARD);
-            rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
+        leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
+        rightFrontDrive.setDirection(DcMotor.Direction.REVERSE);
+        leftBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
 
-            leftFrontDrive.setZeroPowerBehavior(BRAKE);
-            rightFrontDrive.setZeroPowerBehavior(BRAKE);
-            leftBackDrive.setZeroPowerBehavior(BRAKE);
-            rightBackDrive.setZeroPowerBehavior(BRAKE);
+        leftFrontDrive.setZeroPowerBehavior(BRAKE);
+        rightFrontDrive.setZeroPowerBehavior(BRAKE);
+        leftBackDrive.setZeroPowerBehavior(BRAKE);
+        rightBackDrive.setZeroPowerBehavior(BRAKE);
 
-            intakeMotor = hardwareMap.get(DcMotorEx.class, "Intake");
-            transferMotor = hardwareMap.get(DcMotorEx.class, "Transfer");
-            launchMotor = hardwareMap.get(DcMotorEx.class, "Launcher");
-            gateServo = hardwareMap.get(Servo.class,"Gate");
+        intakeMotor = hardwareMap.get(DcMotorEx.class, "Intake");
+        transferMotor = hardwareMap.get(DcMotorEx.class, "Transfer");
+        launchMotor = hardwareMap.get(DcMotorEx.class, "Launcher");
+        gateServo = hardwareMap.get(Servo.class,"Gate");
 
-            intakeMotor.setDirection(DcMotor.Direction.FORWARD);
-            intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        intakeMotor.setDirection(DcMotor.Direction.FORWARD);
+        intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-            transferMotor.setDirection(DcMotor.Direction.REVERSE);
-            transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        transferMotor.setDirection(DcMotor.Direction.REVERSE);
+        transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-            launchMotor.setDirection(DcMotor.Direction.FORWARD);
+        launchMotor.setDirection(DcMotor.Direction.FORWARD);
 
-            intakeMotor.setZeroPowerBehavior(BRAKE);
+        intakeMotor.setZeroPowerBehavior(BRAKE);
 
-            gateServo.setPosition(CLOSED_POSITION);
-            telemetry.addLine("F### it, we ball");
-            waitForStart();
+        gateServo.setPosition(CLOSED_POSITION);
+        telemetry.addLine("F### it, we ball");
+        waitForStart();
 
-            moveForward(24);
-            sleep(250);
-            rotateRight(90);
-            sleep(250);
-            moveForward(24);
+        shootAll();
+        sleep(250);
+        moveForward(96);
+        sleep(250);
+        rotateRight(-90);
+        sleep(250);
+        moveForward(72);
 
     }
     public void moveForward(double inches) {
@@ -154,9 +155,9 @@ public class RAuto_Park extends LinearOpMode {
             telemetry.addData("Launcher Velocity:", launchMotor.getVelocity());
         }
         gateServo.setPosition(OPENED_POSITION);
-        transferMotor.setVelocity(TRANSFER_FINAl_VELOCITY);
+        transferMotor.setPower(.9);
         sleep(2000);
         gateServo.setPosition(CLOSED_POSITION);
-        transferMotor.setVelocity(STOP_SPEED);
+        transferMotor.setPower(STOP_SPEED);
     }
 }
