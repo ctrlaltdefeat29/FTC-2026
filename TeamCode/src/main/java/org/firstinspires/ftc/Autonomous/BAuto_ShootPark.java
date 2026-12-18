@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Autonomous
@@ -62,10 +64,12 @@ public class BAuto_ShootPark extends LinearOpMode {
         intakeMotor.setDirection(DcMotor.Direction.FORWARD);
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        transferMotor.setDirection(DcMotor.Direction.REVERSE);
+        transferMotor.setDirection(DcMotor.Direction.FORWARD);
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         launchMotor.setDirection(DcMotor.Direction.FORWARD);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(12, 0, 0, 13.2);
+        launchMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         intakeMotor.setZeroPowerBehavior(BRAKE);
 

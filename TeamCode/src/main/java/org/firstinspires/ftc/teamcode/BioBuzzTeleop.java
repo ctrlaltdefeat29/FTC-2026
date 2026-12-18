@@ -8,6 +8,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp(name = "BioBuzzTeleop", group = "StarterBot")
@@ -20,18 +22,18 @@ public class BioBuzzTeleop extends OpMode {
     private DcMotorEx leftBackDrive = null;
     private DcMotorEx rightBackDrive = null;
     //    private boolean intake = false;
-    public final int INTAKE_VELOCITY = 2000;
+    public final int INTAKE_VELOCITY = 2800;
     public final int BACKOUT_VELOCITY = -800;
     public final int TRANSFER_INIT_VELOCITY = 200;
     public final int TRANSFER_FINAl_VELOCITY = 2000;
-    public final int FLYWHEEL_VELOCITY = 1100;
+    public final int FLYWHEEL_VELOCITY = 1600;
     public final int STOP_VELOCITY = 0;
 
     private DcMotorEx launchMotor = null;
 
     Servo gateServo = null;
-    final double CLOSED_POSITION = 0.01;
-    final double OPENED_POSITION = 0.20;
+    final double CLOSED_POSITION = 0.28;
+    final double OPENED_POSITION = 0.01;
     double leftFrontPower;
     double rightFrontPower;
     double leftBackPower;
@@ -59,13 +61,15 @@ public class BioBuzzTeleop extends OpMode {
         leftBackDrive.setZeroPowerBehavior(BRAKE);
         rightBackDrive.setZeroPowerBehavior(BRAKE);
 
-        intakeMotor.setDirection(DcMotor.Direction.FORWARD);
+        intakeMotor.setDirection(DcMotor.Direction.REVERSE);
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         transferMotor.setDirection(DcMotor.Direction.REVERSE);
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         launchMotor.setDirection(DcMotor.Direction.FORWARD);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(12, 0, 0, 13.2);
+        launchMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         intakeMotor.setZeroPowerBehavior(BRAKE);
 
@@ -76,7 +80,7 @@ public class BioBuzzTeleop extends OpMode {
 
     public void loop() {
 
-        launchMotor.setVelocity(FLYWHEEL_VELOCITY);
+        launchMotor.setVelocity(FLYWHEEL_VELOCITY);   
         telemetry.addData("LaunchMotor",launchMotor.getVelocity());
 
         mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
@@ -84,7 +88,7 @@ public class BioBuzzTeleop extends OpMode {
         if(gamepad1.y){
             gateServo.setPosition(CLOSED_POSITION);
             intakeMotor.setVelocity(INTAKE_VELOCITY);
-            transferMotor.setPower(0.4);
+            transferMotor.setPower(0.5);
         }
         if(gamepad1.x){
             intakeMotor.setVelocity(STOP_VELOCITY);
@@ -94,18 +98,22 @@ public class BioBuzzTeleop extends OpMode {
             intakeMotor.setVelocity(BACKOUT_VELOCITY);
         }
         if(gamepad1.a) {
-            gateServo.setPosition(CLOSED_POSITION);
+            //gateServo.setPosition(CLOSED_POSITION);
+            transferMotor.setPower(0.3);
+            transferMotor.setDirection(DcMotor.Direction.REVERSE);
             try {
-                sleep(500);
+                sleep(200);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            gateServo.setPosition(OPENED_POSITION);
+            transferMotor.setDirection(DcMotor.Direction.FORWARD);
+            transferMotor.setPower(0.9);
+//            gateServo.setPosition(OPENED_POSITION);
         }
         if(gamepad1.right_bumper) {
             intakeMotor.setVelocity(STOP_VELOCITY);
             while(launchMotor.getVelocity() < FLYWHEEL_VELOCITY-50);
-            transferMotor.setPower(1);
+            transferMotor.setPower(0.9);
             gateServo.setPosition(OPENED_POSITION);
         }
     }

@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 @TeleOp(name = "IntakeTest", group = "StarterBot")
-@Disabled
+//@Disabled
 public class Intake extends OpMode {
     private DcMotorEx intakeMotor = null;
     //    private boolean intake = false;
@@ -18,7 +18,6 @@ public class Intake extends OpMode {
     public void init() {
         intakeMotor = hardwareMap.get(DcMotorEx.class, "Intake");
 
-        intakeMotor.setDirection(DcMotor.Direction.FORWARD);
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         intakeMotor.setZeroPowerBehavior(BRAKE);
@@ -28,10 +27,16 @@ public class Intake extends OpMode {
     @Override
     public void loop() {
         if(gamepad1.y){
-            intakeMotor.setVelocity(1000);
+            intakeMotor.setDirection(DcMotor.Direction.REVERSE);
+            intakeMotor.setVelocity(2300);
         }
         if(gamepad1.x){
             intakeMotor.setVelocity(0);
+        }
+
+        if(gamepad1.b) {
+            intakeMotor.setDirection(DcMotor.Direction.FORWARD);
+            intakeMotor.setVelocity(2000);
         }
 
     }
