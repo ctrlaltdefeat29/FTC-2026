@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
-@Disabled
+//@Disabled
 @Autonomous
 public class RAuto_ShootParkE extends LinearOpMode {
     private DcMotorEx leftFrontDrive = null;
@@ -37,7 +37,7 @@ public class RAuto_ShootParkE extends LinearOpMode {
 
     Servo gateServo = null;
 //    final double CLOSED_POSITION = 0.01;
-//    final double OPENED_POSITION = 0.28;
+    final double OPENED_POSITION = 0.01;
     final double ticksPerInch = 41.8014;
     final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
 
@@ -70,7 +70,7 @@ public class RAuto_ShootParkE extends LinearOpMode {
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         launchMotor.setDirection(DcMotor.Direction.FORWARD);
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(12, 0, 0, 13.2);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(65, 0, 0, 12.9);
         launchMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         intakeMotor.setZeroPowerBehavior(BRAKE);
@@ -78,7 +78,7 @@ public class RAuto_ShootParkE extends LinearOpMode {
 //        gateServo.setPosition(CLOSED_POSITION);
         telemetry.addLine("F### it, we ball");
         waitForStart();
-
+        gateServo.setPosition(OPENED_POSITION);
         shootAll();
         sleep(250);
         moveForward(96);

@@ -69,7 +69,7 @@ public class BioBuzzTeleop extends OpMode {
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         launchMotor.setDirection(DcMotor.Direction.FORWARD);
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(12, 0, 0, 13.2);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(65, 0, 0, 12.9);
         launchMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         intakeMotor.setZeroPowerBehavior(BRAKE);

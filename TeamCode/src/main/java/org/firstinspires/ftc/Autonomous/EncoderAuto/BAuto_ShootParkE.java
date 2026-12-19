@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
-@Disabled
+//@Disabled
 @Autonomous
 public class BAuto_ShootParkE extends LinearOpMode {
     private DcMotorEx leftFrontDrive = null;
@@ -69,15 +69,14 @@ public class BAuto_ShootParkE extends LinearOpMode {
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         launchMotor.setDirection(DcMotor.Direction.FORWARD);
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(12, 0, 0, 13.2);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(65, 0, 0, 12.9);
         launchMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         intakeMotor.setZeroPowerBehavior(BRAKE);
 
-        gateServo.setPosition(OPENED_POSITION);
         telemetry.addLine("F### it, we ball");
         waitForStart();
-
+        gateServo.setPosition(OPENED_POSITION);
         shootAll();
         sleep(250);
         moveForward(96);
