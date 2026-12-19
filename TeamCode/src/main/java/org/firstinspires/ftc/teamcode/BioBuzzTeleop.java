@@ -26,13 +26,14 @@ public class BioBuzzTeleop extends OpMode {
     public final int BACKOUT_VELOCITY = -800;
     public final int TRANSFER_INIT_VELOCITY = 200;
     public final int TRANSFER_FINAl_VELOCITY = 2000;
+
     public final int FLYWHEEL_VELOCITY = 1550;
     public final int STOP_VELOCITY = 0;
 
     private DcMotorEx launchMotor = null;
 
     Servo gateServo = null;
-    final double CLOSED_POSITION = 0.28;
+    final double CLOSED_POSITION = 0.17;
     final double OPENED_POSITION = 0.01;
     double leftFrontPower;
     double rightFrontPower;
@@ -113,8 +114,8 @@ public class BioBuzzTeleop extends OpMode {
         if(gamepad1.right_bumper) {
             intakeMotor.setVelocity(STOP_VELOCITY);
             while(launchMotor.getVelocity() < FLYWHEEL_VELOCITY-50);
-            transferMotor.setPower(0.9);
             gateServo.setPosition(OPENED_POSITION);
+            transferMotor.setPower(0.9);
         }
     }
 
