@@ -31,13 +31,13 @@ public class RAuto_ShootParkE extends LinearOpMode {
     public final int BACKOUT_VELOCITY = -800;
     public final int TRANSFER_INIT_VELOCITY = 200;
     public final int TRANSFER_FINAl_VELOCITY = 2000;
-    public final int FLYWHEEL_VELOCITY = 1100;
-    public final int MIN_FLYWHEEL_VELOCITY = 1050;
+    public final int FLYWHEEL_VELOCITY = 1620;
+    public final int MIN_FLYWHEEL_VELOCITY = 1570;
     private DcMotorEx launchMotor = null;
 
     Servo gateServo = null;
-    final double CLOSED_POSITION = 0.01;
-    final double OPENED_POSITION = 0.28;
+//    final double CLOSED_POSITION = 0.01;
+//    final double OPENED_POSITION = 0.28;
     final double ticksPerInch = 41.8014;
     final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
 
@@ -63,10 +63,10 @@ public class RAuto_ShootParkE extends LinearOpMode {
         launchMotor = hardwareMap.get(DcMotorEx.class, "Launcher");
         gateServo = hardwareMap.get(Servo.class,"Gate");
 
-        intakeMotor.setDirection(DcMotor.Direction.FORWARD);
+        intakeMotor.setDirection(DcMotor.Direction.REVERSE);
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        transferMotor.setDirection(DcMotor.Direction.FORWARD);
+        transferMotor.setDirection(DcMotor.Direction.REVERSE);
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         launchMotor.setDirection(DcMotor.Direction.FORWARD);
@@ -75,7 +75,7 @@ public class RAuto_ShootParkE extends LinearOpMode {
 
         intakeMotor.setZeroPowerBehavior(BRAKE);
 
-        gateServo.setPosition(CLOSED_POSITION);
+//        gateServo.setPosition(CLOSED_POSITION);
         telemetry.addLine("F### it, we ball");
         waitForStart();
 
@@ -159,10 +159,11 @@ public class RAuto_ShootParkE extends LinearOpMode {
         while(launchMotor.getVelocity() < MIN_FLYWHEEL_VELOCITY){
             telemetry.addData("Launcher Velocity:", launchMotor.getVelocity());
         }
-        gateServo.setPosition(OPENED_POSITION);
-        transferMotor.setPower(0.9);
+        intakeMotor.setVelocity(700);
+        transferMotor.setPower(.9);
         sleep(2000);
-        gateServo.setPosition(CLOSED_POSITION);
+//        gateServo.setPosition(CLOSED_POSITION);
+        intakeMotor.setVelocity(0);
         transferMotor.setPower(STOP_SPEED);
     }
 }

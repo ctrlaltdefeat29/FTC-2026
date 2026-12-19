@@ -35,7 +35,7 @@ public class BAuto_ParkE extends LinearOpMode {
 
     Servo gateServo = null;
     final double CLOSED_POSITION = 0.01;
-    final double OPENED_POSITION = 0.28;
+    final double OPENED_POSITION = 0.17;
     final double ticksPerInch = 41.8014;
     final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
 
@@ -61,7 +61,7 @@ public class BAuto_ParkE extends LinearOpMode {
         launchMotor = hardwareMap.get(DcMotorEx.class, "Launcher");
         gateServo = hardwareMap.get(Servo.class,"Gate");
 
-        intakeMotor.setDirection(DcMotor.Direction.FORWARD);
+        intakeMotor.setDirection(DcMotor.Direction.REVERSE);
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         transferMotor.setDirection(DcMotor.Direction.REVERSE);
