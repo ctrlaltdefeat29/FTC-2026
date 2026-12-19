@@ -26,7 +26,7 @@ public class BioBuzzTeleop extends OpMode {
     public final int BACKOUT_VELOCITY = -800;
     public final int TRANSFER_INIT_VELOCITY = 200;
     public final int TRANSFER_FINAl_VELOCITY = 2000;
-    public final int FLYWHEEL_VELOCITY = 1600;
+    public final int FLYWHEEL_VELOCITY = 1550;
     public final int STOP_VELOCITY = 0;
 
     private DcMotorEx launchMotor = null;
