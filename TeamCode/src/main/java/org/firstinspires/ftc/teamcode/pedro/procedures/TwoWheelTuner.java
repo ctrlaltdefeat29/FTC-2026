@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.pedro.procedures;
+package org.firstinspires.ftc.teamcode.pedro.procedures;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.revhub.localizers.Encoder;
@@ -243,6 +243,9 @@ class TwoWheelStrafeResolution extends TuningOpMode<Double> {
         while (!isStopRequested()) {
             localizer.update();
             position = localizer.pose();
+            telemetry.addData("heading", localizer.pose().heading());
+            telemetry.addData("pose", localizer.pose());
+            telemetry.update();
         }
 
         if (position == null || position.y() == 0.0) {

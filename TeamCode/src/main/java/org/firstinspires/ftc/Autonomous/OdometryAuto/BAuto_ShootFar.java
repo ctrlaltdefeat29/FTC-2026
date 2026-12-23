@@ -12,16 +12,19 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.pedropathing.follower.Follower;
-import org.firstinspires.ftc.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Scheduler;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 @Disabled
 @Autonomous
 public class BAuto_ShootFar extends OpMode {
+    ElapsedTime timer = new ElapsedTime();
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
     /*
@@ -128,15 +131,30 @@ public class BAuto_ShootFar extends OpMode {
     }
 
     private Command autoRoutine(){
+        Command shootAll = Command.build()
+                .setStart(() -> {
+                    gateServo.setPosition(CLOSED_POSITION);
+                    launchMotor.setVelocity(FLYWHEEL_VELOCITY);
+                })
+                .setExecute(() -> {
+                    gateServo.setPosition(OPENED_POSITION);
+                    transferMotor.setVelocity(TRANSFER_FINAl_VELOCITY);
+                    timer.reset();
+                })
+                .setDone(() ->{
+                    return timer.seconds() >= 3;
+                })
+                .setEnd(endCondition -> {
+                    launchMotor.setVelocity(0);
+                    transferMotor.setVelocity(0);
+                    gateServo.setPosition(CLOSED_POSITION);
+                });
         return sequential(
-                //wait 10sec
-                //shoot
+                shootAll,
                 follow(follower, BFar_Prep()),
                 follow(follower, BPrep_FarPark())
         );
     }
-
-
 
 
 
