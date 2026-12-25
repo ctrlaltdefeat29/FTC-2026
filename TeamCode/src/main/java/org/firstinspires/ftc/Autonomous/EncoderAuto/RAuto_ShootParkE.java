@@ -38,7 +38,7 @@ public class RAuto_ShootParkE extends LinearOpMode {
     Servo gateServo = null;
 //    final double CLOSED_POSITION = 0.01;
     final double OPENED_POSITION = 0.01;
-    final double ticksPerInch = 41.8014;
+    final double ticksPerInch = 27.87;
     final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
 
 

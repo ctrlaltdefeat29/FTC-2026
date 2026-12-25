@@ -27,7 +27,7 @@ public class BioBuzzTeleop extends OpMode {
     public final int TRANSFER_INIT_VELOCITY = 200;
     public final int TRANSFER_FINAl_VELOCITY = 2000;
 
-    public final int FLYWHEEL_VELOCITY = 1620;
+    public final int FLYWHEEL_VELOCITY = 1580;
     public final int STOP_VELOCITY = 0;
 
     private DcMotorEx launchMotor = null;
@@ -69,7 +69,7 @@ public class BioBuzzTeleop extends OpMode {
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         launchMotor.setDirection(DcMotor.Direction.FORWARD);
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(65, 0, 0, 12.9);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(65, 0, 0, 12.6);
         launchMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         intakeMotor.setZeroPowerBehavior(BRAKE);
@@ -119,10 +119,10 @@ public class BioBuzzTeleop extends OpMode {
         leftBackPower = (forward - strafe + rotate) / denominator;
         rightBackPower = (forward + strafe - rotate) / denominator;
 // Apply powers
-        leftFrontDrive.setPower(leftFrontPower);
-        rightFrontDrive.setPower(rightFrontPower);
-        leftBackDrive.setPower(leftBackPower);
-        rightBackDrive.setPower(rightBackPower);
+        leftFrontDrive.setPower(leftFrontPower*.75);
+        rightFrontDrive.setPower(rightFrontPower*.75);
+        leftBackDrive.setPower(leftBackPower*.75);
+        rightBackDrive.setPower(rightBackPower*.75);
 
 // Telemetry
         telemetry.addData("Forward", forward);

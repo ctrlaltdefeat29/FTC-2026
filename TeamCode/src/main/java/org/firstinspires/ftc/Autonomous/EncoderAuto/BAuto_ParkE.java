@@ -36,7 +36,7 @@ public class BAuto_ParkE extends LinearOpMode {
     Servo gateServo = null;
     final double CLOSED_POSITION = 0.01;
     final double OPENED_POSITION = 0.17;
-    final double ticksPerInch = 41.8014;
+    final double ticksPerInch = 27.87;
     final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
 
 
@@ -74,11 +74,11 @@ public class BAuto_ParkE extends LinearOpMode {
         gateServo.setPosition(CLOSED_POSITION);
         telemetry.addLine("F### it, we ball");
         waitForStart();
-        moveForward(24);
-        sleep(250);
-        rotateRight(90);
-        sleep(250);
-        moveForward(24);
+        moveForward(4);
+//        sleep(250);
+//        rotateRight(90);
+//        sleep(250);
+//        moveForward(24);
 
     }
     public void moveForward(double inches) {

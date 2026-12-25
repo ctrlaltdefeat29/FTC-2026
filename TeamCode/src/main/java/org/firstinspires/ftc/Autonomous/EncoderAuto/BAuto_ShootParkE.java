@@ -31,15 +31,15 @@ public class BAuto_ShootParkE extends LinearOpMode {
     public final int BACKOUT_VELOCITY = -800;
     public final int TRANSFER_INIT_VELOCITY = 200;
     public final int TRANSFER_FINAl_VELOCITY = 2000;
-    public final int FLYWHEEL_VELOCITY = 1620;
-    public final int MIN_FLYWHEEL_VELOCITY = 1570;
+    public final int FLYWHEEL_VELOCITY = 1575;
+    public final int MIN_FLYWHEEL_VELOCITY = 1530;
     private DcMotorEx launchMotor = null;
 
     Servo gateServo = null;
 //    final double CLOSED_POSITION = 0.01;
     final double OPENED_POSITION = 0.01;
-    final double ticksPerInch = 41.8014;
-    final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(144 - 100));
+    final double ticksPerInch = 27.87;
+    final int TRACK_WIDTH = (int) (Math.PI * Math.sqrt(44)+10);
 
     public void runOpMode() throws InterruptedException {
         leftFrontDrive = hardwareMap.get(DcMotorEx.class, "FrontLeft");
@@ -79,11 +79,11 @@ public class BAuto_ShootParkE extends LinearOpMode {
         gateServo.setPosition(OPENED_POSITION);
         shootAll();
         sleep(250);
-        moveForward(96);
+        moveForward(6);
         sleep(250);
-        rotateRight(-90);
+        rotateRight(-75);
         sleep(250);
-        moveForward(72);
+        moveForward(Math.sqrt(Math.pow(72, 2)+Math.pow(72, 2)) - 12);
 
     }
     public void moveForward(double inches) {
@@ -99,10 +99,10 @@ public class BAuto_ShootParkE extends LinearOpMode {
         rightFrontDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         rightBackDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-        leftFrontDrive.setPower(0.5);
-        leftBackDrive.setPower(0.5);
-        rightFrontDrive.setPower(0.5);
-        rightBackDrive.setPower(0.5);
+        leftFrontDrive.setPower(0.3);
+        leftBackDrive.setPower(0.3);
+        rightFrontDrive.setPower(0.3);
+        rightBackDrive.setPower(0.3);
 
         while (opModeIsActive() &&
                 (leftFrontDrive.isBusy() || rightFrontDrive.isBusy()) || leftBackDrive.isBusy() ||rightBackDrive.isBusy()) {
@@ -134,10 +134,10 @@ public class BAuto_ShootParkE extends LinearOpMode {
         rightFrontDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         rightBackDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-        leftFrontDrive.setPower(0.5);
-        leftBackDrive.setPower(0.5);
-        rightFrontDrive.setPower(0.5);
-        rightBackDrive.setPower(0.5);
+        leftFrontDrive.setPower(0.7);
+        leftBackDrive.setPower(0.7);
+        rightFrontDrive.setPower(0.7);
+        rightBackDrive.setPower(0.7);
 
         while (opModeIsActive() &&
                 (leftFrontDrive.isBusy() || rightFrontDrive.isBusy()) || leftBackDrive.isBusy() ||rightBackDrive.isBusy()) {
