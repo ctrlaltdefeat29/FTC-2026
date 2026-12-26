@@ -41,6 +41,8 @@ public class BioBuzzTeleopNEW extends OpMode {
     double rightBackPower;
 
     VoltageSensor battery;
+    double batteryVoltage = 12.0;
+    ElapsedTime voltageTimer = new ElapsedTime();
 
     enum LaunchState { IDLE, SPIN_UP, LAUNCHING }
     LaunchState launchState = LaunchState.IDLE;
@@ -86,12 +88,17 @@ public class BioBuzzTeleopNEW extends OpMode {
         intakeMotor.setZeroPowerBehavior(BRAKE);
 
         gateServo.setPosition(CLOSED_POSITION);
+
+        batteryVoltage = battery.getVoltage();
     }
 
     @Override
     public void loop() {
         double v = launchMotor.getVelocity();
-        double batteryVoltage = battery.getVoltage();
+        if (launchState == LaunchState.IDLE && voltageTimer.seconds() > 0.5) {
+            batteryVoltage = battery.getVoltage();
+            voltageTimer.reset();
+        }
         double holdPower = Math.min(
                 (double) FLYWHEEL_VELOCITY / MAX_FLYWHEEL_VELOCITY * (12.0 / batteryVoltage), 1.0);
         boolean tooSlow = v < FLYWHEEL_VELOCITY - 40;
@@ -127,7 +134,7 @@ public class BioBuzzTeleopNEW extends OpMode {
             case SPIN_UP:
                 if (!tooSlow) {
                     gateServo.setPosition(OPENED_POSITION);
-                    transferMotor.setPower(0.9);
+                    transferMotor.setPower(0.8);
                     launchTimer.reset();
                     launchState = LaunchState.LAUNCHING;
                 }
@@ -140,17 +147,18 @@ public class BioBuzzTeleopNEW extends OpMode {
                 break;
         }
 
-        // correct speed only while launching, otherwise just hold
-        if (launchState != LaunchState.IDLE && tooSlow) {
-            launchMotor.setPower(1.0);
+        boolean boost;
+        if (launchState == LaunchState.LAUNCHING) {
+            boost = v < FLYWHEEL_VELOCITY + 20;
         } else {
-            launchMotor.setPower(holdPower);
+            boost = launchState == LaunchState.SPIN_UP && tooSlow;
         }
+        launchMotor.setPower(boost ? 1.0 : holdPower);
 
         telemetry.addData("State", launchState);
         telemetry.addData("Velocity", v);
         telemetry.addData("Target", FLYWHEEL_VELOCITY);
-        telemetry.addData("Current", launchMotor.getCurrent(CurrentUnit.AMPS));
+//        telemetry.addData("Current", launchMotor.getCurrent(CurrentUnit.AMPS));
         telemetry.update();
     }
 
