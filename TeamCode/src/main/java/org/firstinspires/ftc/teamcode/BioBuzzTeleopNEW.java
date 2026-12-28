@@ -23,7 +23,7 @@ public class BioBuzzTeleopNEW extends OpMode {
     private DcMotor leftBackDrive = null;
     private DcMotor rightBackDrive = null;
     //    private boolean intake = false;
-    private static final double INTAKE_VELOCITY = 1800;
+    private static final double INTAKE_VELOCITY = 2200;
     private static final double LAUNCH_TIME_INTAKE_VELOCITY = 700;
     private static final double BACKOUT_VELOCITY = -800;
 
