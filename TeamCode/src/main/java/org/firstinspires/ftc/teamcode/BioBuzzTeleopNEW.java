@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
+import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -26,8 +27,8 @@ public class BioBuzzTeleopNEW extends OpMode {
     private static final double LAUNCH_TIME_INTAKE_VELOCITY = 700;
     private static final double BACKOUT_VELOCITY = -800;
 
-    private static final double FLYWHEEL_VELOCITY = 1580;
-    private static final double MAX_FLYWHEEL_VELOCITY = 2500;
+    private static final double FLYWHEEL_VELOCITY = 1560;
+    private static final double MAX_FLYWHEEL_VELOCITY = 2496;
     private static final double STOP_VELOCITY = 0;
 
     private DcMotorEx launchMotor = null;
@@ -95,13 +96,8 @@ public class BioBuzzTeleopNEW extends OpMode {
     @Override
     public void loop() {
         double v = launchMotor.getVelocity();
-        if (launchState == LaunchState.IDLE && voltageTimer.seconds() > 0.5) {
-            batteryVoltage = battery.getVoltage();
-            voltageTimer.reset();
-        }
-        double holdPower = Math.min(
-                (double) FLYWHEEL_VELOCITY / MAX_FLYWHEEL_VELOCITY * (12.0 / batteryVoltage), 1.0);
         boolean tooSlow = v < FLYWHEEL_VELOCITY - 40;
+        boolean tooFast = v > FLYWHEEL_VELOCITY + 40;
 
         mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
 
@@ -128,11 +124,12 @@ public class BioBuzzTeleopNEW extends OpMode {
                 if (gamepad1.right_bumper && !gamepad1.x) {
                     intakeMotor.setVelocity(LAUNCH_TIME_INTAKE_VELOCITY);
                     launchState = LaunchState.SPIN_UP;
+                    batteryVoltage = battery.getVoltage(); //additional to get latest velocity
                 }
                 break;
 
             case SPIN_UP:
-                if (!tooSlow) {
+                if (!tooSlow && !tooFast) {
                     gateServo.setPosition(OPENED_POSITION);
                     transferMotor.setPower(0.8);
                     launchTimer.reset();
@@ -147,13 +144,25 @@ public class BioBuzzTeleopNEW extends OpMode {
                 break;
         }
 
-        boolean boost;
+        boolean boost = false;
         if (launchState == LaunchState.LAUNCHING) {
-            boost = v < FLYWHEEL_VELOCITY + 20;
-        } else {
-            boost = launchState == LaunchState.SPIN_UP && tooSlow;
+            boost = v < FLYWHEEL_VELOCITY - 40;
         }
-        launchMotor.setPower(boost ? 1.0 : holdPower);
+        if (launchState == LaunchState.IDLE && voltageTimer.seconds() > 0.5) {
+            batteryVoltage = battery.getVoltage();
+            voltageTimer.reset();
+        }
+        double holdPower = Math.min(
+                (double) FLYWHEEL_VELOCITY / MAX_FLYWHEEL_VELOCITY * (12.0 / batteryVoltage), 1.0);
+        if (tooFast) {
+            launchMotor.setPower(holdPower*0.8);          // coast down
+        } else if (boost) {
+            launchMotor.setPower(1.0);        // speed up
+//        } else if (launchState == LaunchState.IDLE) {
+//            launchMotor.setPower(holdPower);   // save battery while idle
+        } else {
+            launchMotor.setPower(holdPower);  // hold
+        }
 
         telemetry.addData("State", launchState);
         telemetry.addData("Velocity", v);
@@ -191,9 +200,5 @@ public class BioBuzzTeleopNEW extends OpMode {
         telemetry.addData("Forward", forward);
         telemetry.addData("Strafe", strafe);
         telemetry.addData("Rotate", rotate);
-//        telemetry.addData("LF velocity", leftFrontDrive.getVelocity());
-//        telemetry.addData("RF velocity", rightFrontDrive.getVelocity());
-//        telemetry.addData("LB velocity", leftBackDrive.getVelocity());
-//        telemetry.addData("RB velocity", rightBackDrive.getVelocity());
     }
 }
