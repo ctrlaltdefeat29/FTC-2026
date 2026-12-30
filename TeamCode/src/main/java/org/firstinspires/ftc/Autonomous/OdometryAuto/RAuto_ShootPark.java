@@ -16,13 +16,16 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Scheduler;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-@Disabled
+//@Disabled
 @Autonomous
 public class RAuto_ShootPark extends OpMode {
+    ElapsedTime timer = new ElapsedTime();
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
     /*
@@ -129,6 +132,24 @@ public class RAuto_ShootPark extends OpMode {
     }
 
     private Command autoRoutine(){
+        Command shootAll = Command.build()
+                .setStart(() -> {
+                    gateServo.setPosition(CLOSED_POSITION);
+                    launchMotor.setVelocity(FLYWHEEL_VELOCITY);
+                })
+                .setExecute(() -> {
+                    gateServo.setPosition(OPENED_POSITION);
+                    transferMotor.setVelocity(TRANSFER_FINAl_VELOCITY);
+                    timer.reset();
+                })
+                .setDone(() ->{
+                    return timer.seconds() >= 3;
+                })
+                .setEnd(endCondition -> {
+                    launchMotor.setVelocity(0);
+                    transferMotor.setVelocity(0);
+                    gateServo.setPosition(CLOSED_POSITION);
+                });
         return sequential(
                 //shoot
                 follow(follower, RClose_Prep()),

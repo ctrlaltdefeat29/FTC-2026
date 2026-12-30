@@ -21,7 +21,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
-@Disabled
+//@Disabled
 @Autonomous
 public class BAuto_ShootFar extends OpMode {
     ElapsedTime timer = new ElapsedTime();
