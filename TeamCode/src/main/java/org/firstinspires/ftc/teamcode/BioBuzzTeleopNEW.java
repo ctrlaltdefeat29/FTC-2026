@@ -34,6 +34,7 @@ public class BioBuzzTeleopNEW extends OpMode {
     private DcMotorEx launchMotor = null;
 
     Servo gateServo = null;
+    Servo flowerServo = null;
     final double CLOSED_POSITION = 0.17;
     final double OPENED_POSITION = 0.01;
     double leftFrontPower;
@@ -58,6 +59,7 @@ public class BioBuzzTeleopNEW extends OpMode {
         transferMotor = hardwareMap.get(DcMotorEx.class, "Transfer");
         launchMotor = hardwareMap.get(DcMotorEx.class, "Launcher");
         gateServo = hardwareMap.get(Servo.class,"Gate");
+        flowerServo = hardwareMap.get(Servo.class,"pollenServo");
 
         leftFrontDrive = hardwareMap.get(DcMotor.class, "FrontLeft");
         rightFrontDrive = hardwareMap.get(DcMotor.class, "RightFront");
@@ -89,6 +91,7 @@ public class BioBuzzTeleopNEW extends OpMode {
         intakeMotor.setZeroPowerBehavior(BRAKE);
 
         gateServo.setPosition(CLOSED_POSITION);
+        flowerServo.setPosition(0);
 
         batteryVoltage = battery.getVoltage();
     }
