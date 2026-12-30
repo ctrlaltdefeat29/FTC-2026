@@ -211,6 +211,8 @@ public class BAuto_ShootFar extends OpMode {
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         launchMotor.setDirection(DcMotor.Direction.FORWARD);
+        launchMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        launchMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         intakeMotor.setZeroPowerBehavior(BRAKE);
 
